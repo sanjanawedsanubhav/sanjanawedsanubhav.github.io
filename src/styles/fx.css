@@ -1,0 +1,32 @@
+/* Falling petals (spawned by lib/motion.ts into the fixed #fx layer) */
+.fx {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 15;
+}
+.petal {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: auto;
+  animation: fall var(--d, 6s) cubic-bezier(0.25, 0.6, 0.45, 1) forwards;
+}
+@keyframes fall {
+  0% {
+    transform: translate(var(--x0), var(--y0)) scale(0.5) rotate(0);
+    opacity: 1;
+  }
+  25% {
+    transform: translate(calc(var(--x0) + var(--dx) * 0.45), calc(var(--y0) + var(--up))) scale(var(--s))
+      rotate(calc(var(--r) * 0.3));
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(var(--x0) + var(--dx)), 110vh) scale(var(--s)) rotate(var(--r));
+    opacity: 0;
+  }
+}

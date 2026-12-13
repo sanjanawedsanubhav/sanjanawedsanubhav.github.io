@@ -1,0 +1,77 @@
+/* Music toggle (only shown when ASSETS.song is set) */
+.music {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 20;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  background: var(--brown);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px -10px rgba(74, 31, 18, 0.8);
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.music:hover {
+  background: #5d2a19;
+  transform: translateY(-2px);
+}
+.music:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+.music[hidden] {
+  display: none;
+}
+.music .play-ico {
+  width: 13px;
+  height: 15px;
+  margin-left: 3px;
+  display: none;
+}
+.music:not(.on) .play-ico {
+  display: block;
+}
+.music:not(.on) .bars {
+  display: none;
+}
+.music-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.music .bars {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 16px;
+}
+.music .bars i {
+  width: 3px;
+  background: currentColor;
+  height: 30%;
+  border-radius: 2px;
+}
+.music.on .bars i {
+  animation: eq 0.9s ease-in-out infinite alternate;
+}
+.music.on .bars i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.music.on .bars i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+@keyframes eq {
+  to {
+    height: 100%;
+  }
+}

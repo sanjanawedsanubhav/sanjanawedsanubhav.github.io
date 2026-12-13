@@ -1,0 +1,15 @@
+/*
+ * Card colour themes, sampled from the invitation PDF.
+ *   --frame  thick outer border      --accent  leaf-and-diamond pattern      --text  type colour
+ * Applied with data-theme="…" (see EventTheme in src/constants/content.ts).
+ */
+[data-theme='sangeet'] {
+  --frame: #6e1222;
+  --accent: #d8a880;
+  --text: #6e1222;
+}
+[data-theme='reception'] {
+  --frame: #2c315d;
+  --accent: #e09010;
+  --text: #2c315d;
+}

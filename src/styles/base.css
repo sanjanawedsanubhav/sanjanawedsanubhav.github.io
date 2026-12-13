@@ -1,0 +1,102 @@
+/* Design tokens, reset and shared primitives */
+:root {
+  --cream: #f7eadb;
+  --paper: #fffcf7;
+  --ink: #4a5420;
+  --muted: #5d6b58;
+  --brown: #4a1f12;
+  --sage: #8fa06e;
+  --orange: #e8862a;
+  /* --font-* are injected by next/font in layout.tsx */
+  --body: var(--font-body), 'Josefin Sans', system-ui, sans-serif;
+  --serif: var(--font-serif), 'Cormorant Garamond', Georgia, serif;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--body);
+  font-weight: 300;
+  line-height: 1.6;
+  font-variant-numeric: lining-nums;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: inherit;
+}
+.wrap {
+  width: min(100% - 32px, 600px);
+  margin-inline: auto;
+}
+.center {
+  text-align: center;
+}
+section {
+  padding: clamp(36px, 7vw, 64px) 0;
+}
+.eyebrow {
+  font-family: var(--body);
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--sage);
+}
+/* Display type for names and titles (matches the PDF's high-contrast caps) */
+.display {
+  font-family: var(--serif);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 600 0.72rem var(--body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  border: 1.5px solid rgba(31, 58, 44, 0.28);
+  background: transparent;
+  border-radius: 999px;
+  padding: 11px 18px 9px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+.btn.solid {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+footer {
+  padding: 30px 16px 60px;
+  text-align: center;
+  color: var(--muted);
+}
+footer small {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}

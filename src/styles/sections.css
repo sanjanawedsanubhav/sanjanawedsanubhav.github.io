@@ -1,0 +1,180 @@
+/* Invitation wording (no card) */
+.invite {
+  text-align: center;
+  color: var(--ink);
+  padding: clamp(20px, 4vw, 36px) 0;
+}
+.invite p {
+  margin: 0;
+  font-family: var(--serif);
+}
+.invite .intro,
+.invite .joiner {
+  font-weight: 600;
+  font-size: clamp(1.15rem, 3.4vw, 1.35rem);
+  line-height: 1.45;
+}
+.invite .person {
+  margin-top: clamp(34px, 6vw, 48px);
+  font-size: clamp(2.6rem, 9vw, 3.6rem);
+}
+.invite .relations {
+  margin-top: 6px;
+  font-weight: 500;
+  font-size: clamp(1.1rem, 3.3vw, 1.3rem);
+  line-height: 1.5;
+}
+.invite .joiner {
+  margin-top: clamp(28px, 5vw, 40px);
+}
+
+/* Event cards */
+.events {
+  display: grid;
+  gap: 32px;
+}
+.event {
+  text-align: center;
+  padding: clamp(40px, 7vw, 56px) clamp(22px, 6vw, 48px) clamp(36px, 6vw, 48px);
+}
+.event-scene {
+  width: min(100%, 400px);
+  height: auto;
+  margin: 0 auto 14px;
+}
+.event h2 {
+  margin: 0;
+  font-size: clamp(2.2rem, 8vw, 3rem);
+}
+.event p {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+}
+.event .blurb {
+  margin-top: 12px;
+  font-size: clamp(1.05rem, 3vw, 1.22rem);
+  line-height: 1.5;
+}
+.date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2.5vw, 16px);
+  margin-top: 28px;
+  font-family: var(--serif);
+}
+.date .rule {
+  flex: 1;
+  max-width: 110px;
+  height: 1.5px;
+  background: var(--text);
+}
+.date .mon,
+.date .yr {
+  font-size: clamp(1.1rem, 3.4vw, 1.4rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.date .day {
+  font-size: clamp(2.6rem, 9vw, 3.4rem);
+  line-height: 1;
+  font-weight: 500;
+}
+.event .weekday {
+  margin-top: 8px;
+  font-size: 1.15rem;
+}
+.event .time {
+  margin-top: 26px;
+  font-size: 1.2rem;
+}
+.event .venue-name {
+  margin-top: 2px;
+  font-size: 1.3rem;
+}
+.event .address {
+  margin-top: 6px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.btn.directions {
+  margin-top: 22px;
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--text) 45%, transparent);
+}
+.btn.directions:hover {
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+  border-color: var(--text);
+}
+
+/* Countdown */
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 5vw, 40px);
+  margin-top: 18px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.unit {
+  min-width: 64px;
+}
+.unit b {
+  display: block;
+  font: 500 clamp(2.4rem, 9vw, 3.4rem) / 1 var(--serif);
+  color: var(--brown);
+}
+.unit span {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.unit b.tick {
+  animation: tick 0.35s ease-out;
+}
+@keyframes tick {
+  from {
+    transform: translateY(-6px);
+    opacity: 0.4;
+  }
+}
+
+/* Closing (no card) */
+.closing {
+  color: #ba494a;
+  padding-bottom: 24px;
+}
+.closing-logo {
+  width: clamp(200px, 30vw, 280px);
+  height: auto;
+  margin: 0 auto;
+}
+.closing .blessing {
+  margin: 30px 0 0;
+  font: 500 clamp(1.35rem, 4.4vw, 1.8rem) / 1.45 var(--serif);
+}
+.closing-rule {
+  width: min(60%, 220px);
+  height: 1.5px;
+  background: #6888b0;
+  margin: 28px auto;
+}
+.closing .love {
+  margin: 0;
+  font-size: clamp(2.6rem, 9vw, 3.8rem);
+  line-height: 1;
+}
+.closing .from {
+  margin: 14px 0 0;
+  font: 600 clamp(1.6rem, 5.2vw, 2.2rem) / 1.25 var(--serif);
+}
+
+/* 404 */
+.not-found {
+  padding: 30vh 0;
+}
+.not-found h1 {
+  font-size: 3rem;
+  margin: 0;
+}

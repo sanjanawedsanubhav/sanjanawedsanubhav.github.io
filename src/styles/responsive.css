@@ -1,0 +1,34 @@
+/* Responsive & accessibility overrides — keep last */
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 170px;
+  }
+  /* let paragraphs wrap naturally on phones instead of forcing the print line breaks */
+  .invite .intro br,
+  .event .blurb br,
+  .closing .blessing br {
+    display: none;
+  }
+  .leaf-frame {
+    --frame-w: 9px;
+  }
+  .leaf-frame::before {
+    inset: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal,
+  .event.reveal:nth-child(n),
+  .countdown .unit {
+    opacity: 1;
+    transform: none;
+  }
+  .fx {
+    display: none;
+  }
+}

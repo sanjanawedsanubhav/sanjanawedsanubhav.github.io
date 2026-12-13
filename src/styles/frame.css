@@ -1,0 +1,30 @@
+/*
+ * .leaf-frame — a paper card with a thick coloured border and the leaf-and-diamond
+ * pattern from the invitation. The pattern is an SVG used as a mask so it can take
+ * any theme's --accent colour.
+ */
+.leaf-frame {
+  --leaf-h: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='24'><g fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'><g transform='translate(12 12) rotate(-40)'><path d='M0-9C7-4 7 5 0 9C-7 5-7-4 0-9Z'/><path d='M0-5V5' stroke-width='1'/></g><path fill='black' stroke='none' d='M36 8l4 4-4 4-4-4z'/><g transform='translate(60 12) rotate(90)'><path d='M0-9C7-4 7 5 0 9C-7 5-7-4 0-9Z'/><path d='M0-5V5' stroke-width='1'/></g><path fill='black' stroke='none' d='M84 8l4 4-4 4-4-4z'/></g></svg>");
+  --leaf-v: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='96'><g fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'><g transform='translate(12 12) rotate(50)'><path d='M0-9C7-4 7 5 0 9C-7 5-7-4 0-9Z'/><path d='M0-5V5' stroke-width='1'/></g><path fill='black' stroke='none' d='M12 32l4 4-4 4-4-4z'/><g transform='translate(12 60)'><path d='M0-9C7-4 7 5 0 9C-7 5-7-4 0-9Z'/><path d='M0-5V5' stroke-width='1'/></g><path fill='black' stroke='none' d='M12 80l4 4-4 4-4-4z'/></g></svg>");
+  position: relative;
+  color: var(--text);
+  background: var(--paper);
+  border: var(--frame-w, 12px) solid var(--frame);
+}
+.leaf-frame::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  pointer-events: none;
+  background: var(--accent);
+  -webkit-mask:
+    var(--leaf-h) top left/96px 24px repeat-x,
+    var(--leaf-h) bottom left/96px 24px repeat-x,
+    var(--leaf-v) top left/24px 96px repeat-y,
+    var(--leaf-v) top right/24px 96px repeat-y;
+  mask:
+    var(--leaf-h) top left/96px 24px repeat-x,
+    var(--leaf-h) bottom left/96px 24px repeat-x,
+    var(--leaf-v) top left/24px 96px repeat-y,
+    var(--leaf-v) top right/24px 96px repeat-y;
+}
