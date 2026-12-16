@@ -38,9 +38,9 @@ export function Hero() {
       el.classList.add('pressed');
     }
     motionRef.current?.celebrate();
+    if (enabled) play(); // start (or resume) the song on every press
     if (pressedRef.current) return;
     pressedRef.current = true;
-    if (enabled) play();
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.setTimeout(
       () => {
