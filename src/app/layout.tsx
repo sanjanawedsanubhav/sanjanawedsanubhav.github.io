@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Josefin_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { ASSETS, SITE } from '@/constants/content';
 import { absoluteUrl, withBase } from '@/lib/url';
@@ -14,19 +13,12 @@ import '@/styles/controls.css';
 import '@/styles/reveal.css';
 import '@/styles/responsive.css';
 
-const body = Josefin_Sans({
-  weight: ['300', '400', '600'],
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-body',
-});
-const serif = Cormorant_Garamond({
-  weight: ['500', '600'],
-  style: ['normal', 'italic'],
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-serif',
-});
+/**
+ * Fonts load from Google Fonts in the browser (not at build time), so the GitHub Actions build
+ * never depends on downloading fonts. Families are referenced in src/styles/base.css.
+ */
+const GOOGLE_FONTS_URL =
+  'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Josefin+Sans:wght@300;400;600&display=swap';
 
 const shareImage = absoluteUrl(SITE.url, withBase(ASSETS.shareImage));
 const siteHome = absoluteUrl(SITE.url, withBase(''));
@@ -63,7 +55,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang={SITE.lang} className={`${body.variable} ${serif.variable}`}>
+    <html lang={SITE.lang}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link rel="stylesheet" href={GOOGLE_FONTS_URL} />
+      </head>
       <body>
         {children}
         {/* Without JS the scroll-reveal classes would never be added, so show everything. */}
