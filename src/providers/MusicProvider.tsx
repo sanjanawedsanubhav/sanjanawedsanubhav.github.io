@@ -10,7 +10,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { ASSETS, DOM_IDS } from '@/constants/content';
+import { ASSETS } from '@/constants/content';
 import { withBase } from '@/lib/url';
 
 interface MusicContextValue {
@@ -24,11 +24,10 @@ interface MusicContextValue {
 
 const MusicContext = createContext<MusicContextValue | null>(null);
 
-const GESTURES = ['pointerdown', 'touchend', 'keydown', 'click'] as const;
-
 /**
  * Owns the single <audio> element.
- *  - Tries to autoplay; if the browser blocks it, starts on the first user gesture.
+ *  - Starts only when the guest presses "Press play" (the Hero calls play()); it loops for as long
+ *    as the page is open, and the floating button can pause/resume it.
  *  - Pauses when the tab is hidden and resumes on return, unless the guest paused it themselves.
  *  - Mirrors state to `body.playing` so CSS can make the illustrations dance.
  */
@@ -96,29 +95,6 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     document.addEventListener('visibilitychange', onVisibility);
     return () => document.removeEventListener('visibilitychange', onVisibility);
   }, []);
-
-  // Autoplay with gesture fallback
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!enabled || !audio) return;
-
-    const stopWaiting = (): void =>
-      GESTURES.forEach((ev) => window.removeEventListener(ev, onFirstGesture, true));
-    function onFirstGesture(e: Event): void {
-      const target = e.target as Element | null;
-      if (target?.closest?.(`#${DOM_IDS.music}`)) return stopWaiting(); // the toggle decides for itself
-      if (userPausedRef.current || !audio!.paused) return stopWaiting();
-      audio!
-        .play()
-        .then(stopWaiting)
-        .catch(() => undefined);
-    }
-
-    audio.play().catch(() => {
-      GESTURES.forEach((ev) => window.addEventListener(ev, onFirstGesture, { capture: true, passive: true }));
-    });
-    return stopWaiting;
-  }, [enabled]);
 
   const value = useMemo<MusicContextValue>(
     () => ({ enabled, playing, play, toggle, isPlaying }),

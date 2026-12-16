@@ -52,7 +52,7 @@ export const ASSETS = {
   /** Natural size of vine.webp, used to keep its proportions. */
   vineSize: { width: 376, height: 1511 },
   /** Background song. Set to e.g. 'assets/song.mp3' to enable music (none supplied yet). */
-  song: '' as string,
+  song: 'assets/song.mp3' as string,
 } as const;
 
 export const IMAGE_ALT = {
