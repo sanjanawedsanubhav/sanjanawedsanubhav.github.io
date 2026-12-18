@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ASSETS, EVENTS, GARLANDS, PETALS, VIEWS } from '../../constants/content';
+import { ASSETS, EVENTS, GARLANDS, PETALS, SITE, VIEWS } from '../../constants/content';
 import { getCountdown } from '../countdown';
 import { sanitizeGuestName } from '../guest';
 import { absoluteUrl, joinBase, mapsDirectionsUrl } from '../url';
@@ -87,22 +87,37 @@ describe('content integrity', () => {
       expect(row[mid - 1]).toBe(null);
     }
   });
+  it('gives link previews a title and no description line', () => {
+    expect(SITE.openGraph.title).toBe("Anubhav and Sanjana's wedding invitation");
+    expect('description' in SITE.openGraph).toBe(false);
+    expect('description' in SITE).toBe(false);
+  });
 });
 
 describe('route views', () => {
+  const ids = (view: Parameters<typeof eventsForView>[0]) => eventsForView(view).map((e) => e.id);
+
   it('shows no cards on the default page', () => {
     expect(eventsForView()).toEqual([]);
   });
-  it('shows a single card on /sangeet and /reception', () => {
-    expect(eventsForView('sangeet').map((e) => e.id)).toEqual(['sangeet']);
-    expect(eventsForView('reception').map((e) => e.id)).toEqual(['reception']);
+  it('exposes exactly the six invite links', () => {
+    expect(VIEW_KEYS).toEqual(['sangt', 'recptn', 'brbr', 'shdi', 'hldi', 'sangsh']);
   });
-  it('shows every card on /all, in order', () => {
-    expect(eventsForView('all').map((e) => e.id)).toEqual(['sangeet', 'reception']);
+  it('shows the right cards, in date order, on each link', () => {
+    expect(ids('sangt')).toEqual(['sangeet']);
+    expect(ids('recptn')).toEqual(['reception']);
+    expect(ids('brbr')).toEqual(['bou-bhaat', 'reception']);
+    expect(ids('shdi')).toEqual(['sangeet', 'wedding', 'bou-bhaat', 'reception']);
+    expect(ids('hldi')).toEqual(['haldi', 'sangeet', 'wedding', 'bou-bhaat', 'reception']);
+    expect(ids('sangsh')).toEqual(['sangeet', 'wedding']);
   });
-  it('recognises only configured views', () => {
-    expect(VIEW_KEYS).toEqual(['sangeet', 'reception', 'all']);
-    expect(isViewKey('all')).toBe(true);
-    expect(isViewKey('bou-bhaat')).toBe(false);
+  it('keeps every link in chronological order', () => {
+    for (const key of VIEW_KEYS) {
+      const starts = eventsForView(key).map((e) => Date.parse(e.start));
+      expect(starts).toEqual([...starts].sort((a, b) => a - b));
+    }
+  });
+  it('no longer serves the old links', () => {
+    for (const old of ['sangeet', 'reception', 'all', 'Hldi']) expect(isViewKey(old)).toBe(false);
   });
 });

@@ -28,7 +28,9 @@ function EventCard({ event }: { event: WeddingEvent }) {
       </time>
       <p className="weekday">{date.weekday}</p>
 
-      <p className="time">{event.time}</p>
+      <p className="time">
+        <Lines lines={event.time} />
+      </p>
       <p className="venue-name">{event.venueName}</p>
       <p className="address">
         <Lines lines={event.address} />

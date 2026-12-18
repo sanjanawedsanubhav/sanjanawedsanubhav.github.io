@@ -2,7 +2,8 @@ import { notFound } from 'next/navigation';
 import { InvitationPage } from '@/components/InvitationPage';
 import { VIEW_KEYS, isViewKey } from '@/lib/views';
 
-// Static export: only the views in content.ts → VIEWS exist (/sangeet/, /reception/, /all/).
+// Static export: only the views in content.ts → VIEWS exist
+// (/sangt/, /recptn/, /brbr/, /shdi/, /hldi/, /sangsh/). Anything else is the 404 page.
 export const dynamicParams = false;
 
 export function generateStaticParams(): { view: string }[] {

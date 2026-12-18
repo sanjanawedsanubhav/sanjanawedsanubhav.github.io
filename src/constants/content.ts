@@ -5,8 +5,7 @@
  * To change copy, dates, venues, music or behaviour, edit THIS file only.
  * Components must never hard-code user-facing strings or magic numbers.
  *
- * Content mirrors "Wedding_Invite_Final.pdf" (designed by Naumi Designs), with the
- * Bou Bhaat page left out on purpose.
+ * Content mirrors "Anubhav_Sanjana_Wedding_Invite_Punctuated.pdf" (designed by Naumi Designs).
  */
 
 /* -------------------------------------------------------------------------- */
@@ -16,7 +15,6 @@
 export const SITE = {
   name: 'Anubhav & Sanjana',
   title: 'Anubhav & Sanjana',
-  description: 'Sangeet on 1 Feb and the Wedding Reception on 4 Feb 2027 in Kolkata. Come celebrate with us.',
   lang: 'en',
   themeColor: '#f7eadb',
   /**
@@ -24,10 +22,13 @@ export const SITE = {
    * automatically from the Pages settings; set the repository variable SITE_URL to override it
    * (e.g. a custom domain). The fallback is only used for local builds.
    */
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://anubhav-weds-sanjana.example.com').replace(/\/$/, ''),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://sanjanawedsanubhav.github.io').replace(/\/$/, ''),
+  /**
+   * Link preview (WhatsApp, iMessage, …): the image plus this one bold line. There is deliberately
+   * no description, so no second line of text appears under it.
+   */
   openGraph: {
-    title: 'Anubhav & Sanjana are getting married',
-    description: 'Sangeet · 1 Feb | Wedding Reception · 4 Feb 2027 · Kolkata',
+    title: "Anubhav and Sanjana's wedding invitation",
     type: 'website' as const,
     imageWidth: 1200,
     imageHeight: 630,
@@ -51,7 +52,7 @@ export const ASSETS = {
   vine: 'assets/vine.webp',
   /** Natural size of vine.webp, used to keep its proportions. */
   vineSize: { width: 376, height: 1511 },
-  /** Background song. Set to e.g. 'assets/song.mp3' to enable music (none supplied yet). */
+  /** Background song: starts on "Press play" and loops while the page is open. "" disables music. */
   song: 'assets/song.mp3' as string,
 } as const;
 
@@ -105,18 +106,19 @@ export const COUPLE = {
 } as const;
 
 /* -------------------------------------------------------------------------- */
-/* Events (PDF pages 2 and 4)                                                 */
+/* Events (PDF pages 2–6), in date order                                      */
 /* -------------------------------------------------------------------------- */
 
 /** Colour themes are defined in src/styles/themes.css ([data-theme="…"]). */
-export type EventTheme = 'sangeet' | 'reception';
+export type EventTheme = 'haldi' | 'sangeet' | 'wedding' | 'bou-bhaat' | 'reception';
 
 export interface WeddingEvent {
   id: string;
   title: string;
   blurb: readonly string[];
   date: { month: string; day: string; year: string; weekday: string };
-  time: string;
+  /** One entry per line (the Wedding card has two: Baraat and Varmala). */
+  time: readonly string[];
   venueName: string;
   address: readonly string[];
   /** Search string for the "Get directions" Google Maps link. */
@@ -134,11 +136,32 @@ export const EVENTS_SECTION = {
 
 export const EVENTS: readonly WeddingEvent[] = [
   {
+    id: 'haldi',
+    title: 'Haldi',
+    blurb: [
+      'We invite you to begin the wedding festivities with us',
+      'as we celebrate an afternoon of cherished rituals.',
+    ],
+    date: { month: 'FEB', day: '01', year: '2027', weekday: 'Monday' },
+    time: ['11 am onwards'],
+    venueName: 'Royal Courtyard, Taj Taal Kutir',
+    address: [
+      'No. 11E/65, Eco Tourism Park, Eco Park Rd, AA II,',
+      'Deshbandhu Nagar, New Town, Kolkata 700161',
+    ],
+    mapsQuery:
+      'Taj Taal Kutir, No. 11E/65, Eco Tourism Park, Eco Park Rd, AA II, Deshbandhu Nagar, New Town, Kolkata 700161',
+    start: '2027-02-01T11:00:00+05:30',
+    theme: 'haldi',
+    scene: 'assets/scene-haldi.webp',
+    sceneAlt: 'Illustration of a yellow umbrella, marigold tree, turmeric bowls and a brass pot',
+  },
+  {
     id: 'sangeet',
     title: 'Sangeet',
     blurb: ['Join us for an evening of', 'music, dance, togetherness and love.'],
     date: { month: 'FEB', day: '01', year: '2027', weekday: 'Monday' },
-    time: '7 pm onwards',
+    time: ['7pm to 11.30pm'],
     venueName: 'The Almond Banquet',
     address: ['Bengal Eco Intelligent Park, EM-3, EM Block', 'Sector 5, Salt Lake, Kolkata 700091'],
     mapsQuery:
@@ -149,6 +172,45 @@ export const EVENTS: readonly WeddingEvent[] = [
     sceneAlt: 'Illustration of a maroon umbrella, guitar, lantern and gramophone around a cushioned bench',
   },
   {
+    id: 'wedding',
+    title: 'Wedding',
+    blurb: [
+      'Groove to the Baraat beats, and witness our most special',
+      'moment as Anubhav and Sanjana take the Pheras.',
+    ],
+    date: { month: 'FEB', day: '02', year: '2027', weekday: 'Tuesday' },
+    time: ['Baraat - 1pm onwards, Rose Room', 'Varmala - 3:30pm, Grand View Terrace'],
+    venueName: 'Taj Taal Kutir',
+    // The PDF prints the Sangeet venue's address here; this is Taj Taal Kutir's address (as on the Haldi page).
+    address: [
+      'No. 11E/65, Eco Tourism Park, Eco Park Rd, AA II,',
+      'Deshbandhu Nagar, New Town, Kolkata 700161',
+    ],
+    mapsQuery:
+      'Taj Taal Kutir, No. 11E/65, Eco Tourism Park, Eco Park Rd, AA II, Deshbandhu Nagar, New Town, Kolkata 700161',
+    start: '2027-02-02T13:00:00+05:30',
+    theme: 'wedding',
+    scene: 'assets/scene-wedding.webp',
+    sceneAlt: 'Illustration of a golden wedding mandap hung with jasmine and rose garlands',
+  },
+  {
+    id: 'bou-bhaat',
+    title: 'Bou Bhaat',
+    blurb: [
+      'As the newlyweds step into our home to begin their new life',
+      'together, we would be delighted by your presence and blessings.',
+    ],
+    date: { month: 'FEB', day: '03', year: '2027', weekday: 'Wednesday' },
+    time: ['12pm onwards'],
+    venueName: 'Aasha Lawns',
+    address: ['Aasha Apartment, 93 DPS Road', 'Tollygunge, Kolkata 700033'],
+    mapsQuery: 'Aasha Lawns, Aasha Apartment, 93 DPS Road, Tollygunge, Kolkata 700033',
+    start: '2027-02-03T12:00:00+05:30',
+    theme: 'bou-bhaat',
+    scene: 'assets/scene-bou-bhaat.webp',
+    sceneAlt: 'Illustration of a cane screen, brass vase, flowers and a cushioned bench with a yellow shawl',
+  },
+  {
     id: 'reception',
     title: 'Wedding Reception',
     blurb: [
@@ -156,7 +218,7 @@ export const EVENTS: readonly WeddingEvent[] = [
       'as they begin a wonderful new journey in life.',
     ],
     date: { month: 'FEB', day: '04', year: '2027', weekday: 'Thursday' },
-    time: '7pm onwards',
+    time: ['7pm onwards'],
     venueName: 'Royal Bengal Room',
     address: ['City Centre 1, DC Block, Sector 1', 'Bidhannagar, Kolkata 700066'],
     mapsQuery: 'Royal Bengal Room, City Centre 1, DC Block, Sector 1, Bidhannagar, Kolkata 700066',
@@ -168,21 +230,27 @@ export const EVENTS: readonly WeddingEvent[] = [
 ];
 
 /* -------------------------------------------------------------------------- */
-/* Countdown                                                                  */
-/* -------------------------------------------------------------------------- */
-
-/* -------------------------------------------------------------------------- */
 /* Routes: which event cards each URL shows                                   */
 /* -------------------------------------------------------------------------- */
 
 /**
  * "/" shows the invitation with no event cards. Each key below becomes a pre-rendered page
- * (e.g. /sangeet/) that shows only the listed events, in this order. Ids must exist in EVENTS.
+ * (e.g. /sangt/) that shows only the listed events, in this order. Ids must exist in EVENTS.
+ * Keys are the exact link endings to send out, so keep them lowercase.
  */
 export const VIEWS = {
-  sangeet: ['sangeet'],
-  reception: ['reception'],
-  all: ['sangeet', 'reception'],
+  /** Sangeet only */
+  sangt: ['sangeet'],
+  /** Reception only */
+  recptn: ['reception'],
+  /** Bou Bhaat + Reception */
+  brbr: ['bou-bhaat', 'reception'],
+  /** Sangeet + Wedding + Bou Bhaat + Reception */
+  shdi: ['sangeet', 'wedding', 'bou-bhaat', 'reception'],
+  /** Haldi + Sangeet + Wedding + Bou Bhaat + Reception */
+  hldi: ['haldi', 'sangeet', 'wedding', 'bou-bhaat', 'reception'],
+  /** Sangeet + Wedding */
+  sangsh: ['sangeet', 'wedding'],
 } as const satisfies Record<string, readonly string[]>;
 
 export type ViewKey = keyof typeof VIEWS;
@@ -197,7 +265,7 @@ export const COUNTDOWN = {
 } as const;
 
 /* -------------------------------------------------------------------------- */
-/* Closing (PDF page 5, shown without a card)                                 */
+/* Closing (shown without a card)                                             */
 /* -------------------------------------------------------------------------- */
 
 export const CLOSING = {
