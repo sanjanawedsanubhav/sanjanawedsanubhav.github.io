@@ -3,10 +3,25 @@
  *   --frame  thick outer border      --accent  leaf-and-diamond pattern      --text  type colour
  * Applied with data-theme="…" (see EventTheme in src/constants/content.ts).
  */
+[data-theme='haldi'] {
+  --frame: #ecc736;
+  --accent: #c654a2;
+  --text: #9c6a1a;
+}
 [data-theme='sangeet'] {
   --frame: #6e1222;
   --accent: #d8a880;
   --text: #6e1222;
+}
+[data-theme='wedding'] {
+  --frame: #b44e9f;
+  --accent: #f09c30;
+  --text: #a5448f;
+}
+[data-theme='bou-bhaat'] {
+  --frame: #df9914;
+  --accent: #609050;
+  --text: #9b5b1d;
 }
 [data-theme='reception'] {
   --frame: #2c315d;

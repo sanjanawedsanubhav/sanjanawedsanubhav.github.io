@@ -23,15 +23,17 @@ const GOOGLE_FONTS_URL =
 const shareImage = absoluteUrl(SITE.url, withBase(ASSETS.shareImage));
 const siteHome = absoluteUrl(SITE.url, withBase(''));
 
+/**
+ * No `description` anywhere on purpose: link previews then show only the image and the
+ * og:title line ("Anubhav and Sanjana's wedding invitation"), with no extra text beneath.
+ */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: SITE.title,
-  description: SITE.description,
   icons: { icon: withBase(ASSETS.favicon), apple: withBase(ASSETS.appleIcon) },
   openGraph: {
     siteName: SITE.name,
     title: SITE.openGraph.title,
-    description: SITE.openGraph.description,
     url: siteHome,
     type: SITE.openGraph.type,
     images: [
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
       },
     ],
   },
-  twitter: { card: 'summary_large_image', images: [shareImage] },
+  twitter: { card: 'summary_large_image', title: SITE.openGraph.title, images: [shareImage] },
 };
 
 export const viewport: Viewport = {
